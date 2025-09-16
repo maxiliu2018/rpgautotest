@@ -1,20 +1,18 @@
 components:
-- layout_properties: {grid_position: 'SNNKHB,IMYHPL'}
-  name: logo_img
-  properties:
-    height: 44
-    horizontal_align: left
-    margin: [32, null, null, null]
-    source: 'https://anvil.works/img/svg/anvil-full-black.svg '
+- layout_properties: {grid_position: 'EJPTRL,WHYNLI'}
+  name: image_1
+  properties: {display_mode: zoom_to_fill, height: 293.5, horizontal_align: center, source: _/theme/bi-t-logo-1016-en.jpg}
   type: Image
-- data_bindings:
-  - {code: 'self.item['''']', property: selected_value, writeback: false}
-  - {code: 'self.item['''']', property: placeholder, writeback: false}
-  layout_properties: {grid_position: 'BHDDYJ,OVHQGN'}
+- layout_properties: {grid_position: 'PHOVCC,EZNGZY'}
+  name: text_box_1
+  properties: {bold: true, font_size: 26, text: 'RPG Automated Testing, Please select Location and Rack:'}
+  type: TextBox
+- data_bindings: []
+  layout_properties: {grid_position: 'NDGKAR,BHOZWL'}
   name: drop_down_1
-  properties:
-    include_placeholder: true
-    items: ['Los Angeles, CA', 'New York City, NY', 'Ashburn, VA', 'Dallas, TX']
+  properties: {role: null}
   type: DropDown
-container: {type: ColumnPanel}
+container:
+  properties: {visible: true}
+  type: ColumnPanel
 is_package: true
