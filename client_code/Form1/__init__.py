@@ -37,3 +37,16 @@ class Form1(Form1Template):
 
   def drop_down_1_change(self, **event_args):
     self._refresh_drop_down_2()
+
+  def button_go_click(self, **event_args):
+    site = self.drop_down_1.selected_value
+    rack = self.drop_down_2.selected_value
+    self.button_go.text, self.button_go.enabled = "Working...", False
+    try:
+      result = anvil.server.call("trigger_pipeline", site, rack)
+      Notification(f"Done: {result.get('id', result)}").show()
+    except Exception as e:
+      Notification(f"Error: {e}", style="danger").show()
+    finally:
+      self.button_go.text, self.button_go.enabled = "Go", True
+
