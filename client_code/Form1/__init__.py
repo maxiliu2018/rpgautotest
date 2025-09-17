@@ -10,8 +10,20 @@ class Form1(Form1Template):
       "Dallas, TX":        [("Production","prod")],      # one option
       "Los Angeles, CA":   [("Production","prod"), ("Lab","lab")],
     }
+    try:
+      self.init_components(**properties)
 
-    self.init_components(**properties)
+      # ---- keep your normal init code below this line ----
+      # (dropdown setup, event handlers, etc.)
+      # self.SITE_TO_RACKS = {...}
+      # self.drop_down_1.items = ...
+      # self._refresh_drop_down_2()
+      # ----------------------------------------------------
+
+    except Exception:
+      err = traceback.format_exc()
+      print(err)                # goes to server logs/stdout
+      alert(err, large=True, title="Init error")  # pops an on-page dialog
 
     # Start state for second dropdown (no placeholder row)
     self.drop_down_2.include_none_item = None  # if present in your editor; otherwise leave as-is
