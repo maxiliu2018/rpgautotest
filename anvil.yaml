@@ -1,15 +1,31 @@
 allow_embedding: false
 dependencies: []
-name: Tutorial App 1
-package_name: Tutorial_App_1
+name: rpgautotest
+package_name: rpgautotest
 renamed: true
 runtime_options:
   client_version: '3'
   server_spec: {base: python310-minimal}
   server_version: python3-sandbox
   version: 2
+secrets:
+  GITLAB_BASE_URL:
+    type: secret
+    value: {7ABKFKFHIOIHX33D: /Qy/CFCajNm5KlMWe5j4bd1rZOeLkx5A0sSGjDFfA6lCf3SDL/DWctR8jBbC2n7cPs7BkhhpRGY13uR1ckyujVAFEZ+jaHX/feDqe6KE7tMgFs3qio195LA8bErhWTljbccvPaMsl2ksO6pXVYVT+oDIpRM6DUIYKAPr/GwNu3gq}
+  GITLAB_PROJECT_ID:
+    type: secret
+    value: {7ABKFKFHIOIHX33D: D7OKwi8ghfybZyPWZBz7BDnBPy8R02+8wYuIdvl9/SPMdEs+uQoM7ff53FzTOJo5UUIsWoX6Gj07rF/RcTQduURHyTGA5Lh07UUBj9RgmAMTPcKNFPG9BQIZTOv1js4BWXYvNi8=}
+  GITLAB_PROJECT_REF:
+    type: secret
+    value: {7ABKFKFHIOIHX33D: i8tco7J0BTBkkrkbXBu7AU3YwSuXQnXfEuwDVL/H7HUBFREHL6dST++9ui9wrNTS+Em3lQ/2lXig5JjxCto+fUnWwXBzTkd1DpNtOPcNfBagkKm9/TZG7SDezq5fRZRII4aKR4aNxWjus2d3wiDf5ko6}
+  GITLAB_TOKEN:
+    type: secret
+    value: {7ABKFKFHIOIHX33D: pByHO6Yb2hTiftCvVUOW4NufHAm1gGGTlpnYuyvadrJhozF2sOTy/GVniaapAh4NRik1aBoptb/4UB3Fyc6wwRzdt2gRHrVmbB9gNCV41Bjso97HiiCoFdjNPdR7E2f0t5Z8huOPMRwVddIqi3C3NYB0O5I7kjJxAA==}
 services:
 - client_config: {}
   server_config: {}
   source: /runtime/services/tables.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/secrets.yml
 startup_form: Form1
